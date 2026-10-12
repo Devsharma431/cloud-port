@@ -1,11 +1,12 @@
 import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Film, Clapperboard } from "lucide-react";
 import { MOTION_PROJECTS, VIDEO_PROJECTS, MOTION_SUBS, VIDEO_SUBS } from "../data/portfolio";
 import { VideoEmbed } from "./VideoEmbed";
 
 const TYPES = [
-  { k: "motion", label: "Motion Graphics", subs: MOTION_SUBS, items: MOTION_PROJECTS },
-  { k: "video", label: "Video Editing", subs: VIDEO_SUBS, items: VIDEO_PROJECTS },
+  { k: "motion", label: "Motion Graphics", icon: Film, subs: MOTION_SUBS, items: MOTION_PROJECTS },
+  { k: "video", label: "Video Editing", icon: Clapperboard, subs: VIDEO_SUBS, items: VIDEO_PROJECTS },
 ];
 
 const containerVariants = {
@@ -74,18 +75,17 @@ export const Projects = () => {
             data-cursor
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
-            className={`relative rounded-full px-6 py-3 text-sm md:text-base font-medium transition-colors duration-300 ${
-              mainType === t.k ? "text-black" : "text-[#a1a1aa] hover:text-white border border-white/15"
-            }`}
+            className={ `relative rounded-full px-6 py-3 text-sm md:text-base font-medium transition-colors duration-300 flex items-center gap-2 ${mainType === t.k ? "text-black bg-white" : "text-[#a1a1aa] hover:text-white border border-white/15 bg-transparent"}` }
           >
-            <motion.span
-              layoutId="type-pill"
-              className="absolute inset-0 rounded-full bg-white"
-              transition={{ type: "spring", stiffness: 400, damping: 35 }}
-            >
-              {mainType === t.k && <span className="relative z-10">{t.label}</span>}
-            </motion.span>
-            <span className="relative z-10">{mainType !== t.k && t.label}</span>
+            <t.icon className={ `w-4 h-4 ${mainType === t.k ? "text-black" : "text-[#a1a1aa]"} ` } />
+            <span className="relative z-10">{t.label}</span>
+            {mainType === t.k && (
+              <motion.span
+                layoutId="type-pill"
+                className="absolute inset-0 rounded-full bg-white"
+                transition={{ type: "spring", stiffness: 400, damping: 35 }}
+              />
+            )}
           </motion.button>
         ))}
       </motion.div>
@@ -102,16 +102,14 @@ export const Projects = () => {
             <motion.button
               key={s}
               onClick={() => setSub(s)}
-              data-testid={`sub-${s.toLowerCase().replace(/\s|-/g, "")}`}
+              data-testid={"sub-" + s.toLowerCase().replace(/\s|-/g, "")}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.3 }}
-              className={`rounded-full px-4 py-2 font-mono text-xs uppercase tracking-[0.12em] transition-colors duration-300 ${
-                sub === s ? "bg-[#2997FF] text-white" : "text-[#a1a1aa] hover:text-white"
-              }`}
+              className={ "rounded-full px-4 py-2 font-mono text-xs uppercase tracking-[0.12em] transition-colors duration-300 " + (sub === s ? "bg-[#2997FF] text-white" : "text-[#a1a1aa] hover:text-white") }
             >
               {s}
             </motion.button>
@@ -121,7 +119,7 @@ export const Projects = () => {
 
       {/* Masonry grid of embeds */}
       <motion.div
-        key={`${mainType}-${sub}`}
+        key={ mainType + "-" + sub }
         variants={containerVariants}
         initial="hidden"
         animate="visible"
