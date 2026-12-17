@@ -90,6 +90,7 @@ export const VIDEO_PROJECTS = [
   // Long Form
   yt("Long Form", "woASKPbiItA"),
   yt("Long Form", "oSRGYEPAvPk"),
+  yt("Long Form", "mk1lxiTf9XE"),
   drive("Long Form", "1Aoofmf_spcRHZjhRFimXf1cFV9_Plc1P"),
   // Phonk Style Edits
   yt("Phonk Style Edits", "c_J4VykkFl4", "9/16"),
