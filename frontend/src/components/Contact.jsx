@@ -82,7 +82,6 @@ export const Contact = () => {
             </a>
           </div>
           <div>
-            <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#a1a1aa]">Discord</span>
             <a
               href={PROFILE.discordUrl}
               target="_blank"
