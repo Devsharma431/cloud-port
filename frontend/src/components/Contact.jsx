@@ -9,9 +9,12 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from ".
 import { PROFILE } from "../data/portfolio";
 
 // Discord SVG Icon
-const DiscordIcon = ({ className, ...props }) => (
+const DiscordIcon = ({ size = 18, className, ...props }) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    aria-hidden="true"
     viewBox="0 0 24 24"
     fill="currentColor"
     className={className}
@@ -81,20 +84,21 @@ export const Contact = () => {
               {PROFILE.email}
             </a>
           </div>
-          <div>
+          <div className="grid grid-cols-[auto_auto] items-center justify-start gap-x-4 gap-y-3">
             <a
               href={PROFILE.discordUrl}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="Open Discord profile"
               data-testid="contact-discord-link"
               data-cursor
-              className="group mt-1 inline-flex items-center gap-3 rounded-full border border-white/20 px-5 py-2.5 hover:bg-white hover:text-black transition-colors duration-300"
+              className="group h-10 inline-flex items-center justify-center gap-2 rounded-full border border-white/20 px-5 py-2.5 hover:bg-white hover:text-black transition-colors duration-300"
             >
-              <DiscordIcon size={20} className="group-hover:text-[#2997FF] transition-colors" />
-              <ExternalLink size={16} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              <DiscordIcon className="group-hover:text-[#2997FF] transition-colors" />
+              <ExternalLink size={14} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </a>
-            <button onClick={copyDiscord} data-testid="contact-discord-copy" data-cursor className="mt-2 inline-flex items-center gap-2 font-mono text-sm text-[#a1a1aa] hover:text-[#2997FF] transition-colors">
-              {copied ? <Check size={14} className="text-[#2997FF]" /> : <Copy size={13} />}
+            <button onClick={copyDiscord} data-testid="contact-discord-copy" data-cursor className="inline-flex items-center gap-2 font-mono text-sm text-[#a1a1aa] hover:text-[#2997FF] transition-colors">
+              {copied ? <Check size={14} className="text-[#2997FF]" /> : <Copy size={14} />}
               <span>Copy handle</span>
             </button>
             
@@ -104,10 +108,10 @@ export const Contact = () => {
               rel="noopener noreferrer"
               data-testid="contact-ytjobs-btn"
               data-cursor
-              className="group mt-5 inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-2.5 text-sm font-medium hover:bg-white hover:text-black transition-colors duration-300"
+              className="group col-span-2 justify-self-start h-10 inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-2.5 text-sm font-medium hover:bg-white hover:text-black transition-colors duration-300"
             >
               Hire me on YTJobs
-              <ExternalLink size={10} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              <ExternalLink size={14} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </a>
           </div>
         </div>
