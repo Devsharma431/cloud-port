@@ -9,7 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from ".
 import { PROFILE } from "../data/portfolio";
 
 // Discord SVG Icon
-const DiscordIcon = ({ size = 18, className, ...props }) => (
+const DiscordIcon = ({ size = 14, className, ...props }) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     width={size}
@@ -95,6 +95,7 @@ export const Contact = () => {
               className="group h-10 inline-flex items-center justify-center gap-2 rounded-full border border-white/20 px-5 py-2.5 hover:bg-white hover:text-black transition-colors duration-300"
             >
               <DiscordIcon className="group-hover:text-[#2997FF] transition-colors" />
+              <span className="font-mono text-sm">cloud7zy</span>
               <ExternalLink size={14} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </a>
             <button onClick={copyDiscord} data-testid="contact-discord-copy" data-cursor className="inline-flex items-center gap-2 font-mono text-sm text-[#a1a1aa] hover:text-[#2997FF] transition-colors">
