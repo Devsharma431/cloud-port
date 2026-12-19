@@ -2,7 +2,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import axios from "axios";
 import { toast } from "sonner";
-import { ArrowRight, Copy, Check, ExternalLink } from "lucide-react";
+import { ArrowRight, Copy, Check, ExternalLink, MessageSquare } from "lucide-react";
 import { Input } from "./ui/input";
 import { Textarea } from "./ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/select";
@@ -70,9 +70,21 @@ export const Contact = () => {
           </div>
           <div>
             <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#a1a1aa]">Discord</span>
-            <button onClick={copyDiscord} data-testid="contact-discord-copy" data-cursor className="flex items-center gap-2 font-heading text-xl mt-1 hover:text-[#2997FF] transition-colors">
-              {PROFILE.discord}
-              {copied ? <Check size={16} className="text-[#2997FF]" /> : <Copy size={15} />}
+            <a
+              href={PROFILE.discordUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid="contact-discord-link"
+              data-cursor
+              className="group mt-1 inline-flex items-center gap-3 rounded-full border border-white/20 px-5 py-2.5 font-heading text-lg hover:bg-white hover:text-black transition-colors duration-300"
+            >
+              <MessageSquare size={20} className="group-hover:text-[#2997FF] transition-colors" />
+              <span className="relative z-10">{PROFILE.discord}</span>
+              <ExternalLink size={16} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </a>
+            <button onClick={copyDiscord} data-testid="contact-discord-copy" data-cursor className="mt-2 inline-flex items-center gap-2 font-mono text-sm text-[#a1a1aa] hover:text-[#2997FF] transition-colors">
+              {copied ? <Check size={14} className="text-[#2997FF]" /> : <Copy size={13} />}
+              <span>Copy handle</span>
             </button>
             <a
               href={PROFILE.ytjobs}
