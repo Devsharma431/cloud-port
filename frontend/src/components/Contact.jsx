@@ -88,11 +88,11 @@ export const Contact = () => {
               rel="noopener noreferrer"
               data-testid="contact-discord-link"
               data-cursor
-              className="group inline-flex items-center gap-3 rounded-full border border-white/20 px-5 py-2.5 font-heading text-lg hover:bg-white hover:text-black transition-colors duration-300"
+              className="group inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 hover:bg-white hover:text-black transition-colors duration-300"
             >
-              <DiscordIcon size={20} className="group-hover:text-[#2997FF] transition-colors" />
-              <span className="relative z-10">{PROFILE.discord}</span>
-              <ExternalLink size={16} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              <DiscordIcon size={16} className="group-hover:text-[#2997FF] transition-colors" />
+              <span className="relative z-10 font-heading text-base">{PROFILE.discord}</span>
+              <ExternalLink size={14} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </a>
             <button onClick={copyDiscord} data-testid="contact-discord-copy" data-cursor className="inline-flex items-center gap-2 font-mono text-sm text-[#a1a1aa] hover:text-[#2997FF] transition-colors">
               {copied ? <Check size={14} className="text-[#2997FF]" /> : <Copy size={13} />}
@@ -104,10 +104,10 @@ export const Contact = () => {
               rel="noopener noreferrer"
               data-testid="contact-ytjobs-btn"
               data-cursor
-              className="group inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-2.5 text-sm font-medium hover:bg-white hover:text-black transition-colors duration-300"
+              className="group inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-sm font-medium hover:bg-white hover:text-black transition-colors duration-300"
             >
               Hire me on YTJobs
-              <ExternalLink size={15} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              <ExternalLink size={14} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </a>
           </div>
         </div>
